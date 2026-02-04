@@ -5,6 +5,10 @@ export default function Login() {
     email: "",
     password: "",
   });
+  const [isEdit, setIsEdit] = useState({
+    email: false,
+    password: false,
+  });
   function handleSubmit(event) {
     event.preventDefault();
     console.log(enteredValue);
@@ -13,6 +17,19 @@ export default function Login() {
       password: "",
     });
   }
+
+  function handelError(identifire) {
+    setIsEdit((prev) => {
+      return {
+        ...prev,
+        [identifire]: true,
+      };
+    });
+  }
+
+  const InvalidEmail = isEdit.email && !enteredValue.email.includes("@");
+  const InvalidPassword = isEdit.password && !(enteredValue.password.length > 8);
+
   function handelReset() {
     setEnteredValue({
       email: "",
@@ -27,6 +44,12 @@ export default function Login() {
         [identifier]: value,
       };
     });
+    setIsEdit((prev) => {
+      return {
+        ...prev,
+        [identifier]: true,
+      };
+    });
   }
   return (
     <form onSubmit={(event) => handleSubmit(event)} onReset={handelReset}>
@@ -39,24 +62,35 @@ export default function Login() {
             id="email"
             type="email"
             name="email"
+            onBlur={() => {
+              handelError("email");
+            }}
             onChange={(event) => {
               handelInputChange("email", event.target.value);
             }}
             value={enteredValue.email}
           />
+          <div className="control-error">
+            {InvalidEmail && <p>Please Enter a Valid Email.</p>}
+          </div>
         </div>
-
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
           <input
             id="password"
             type="password"
             name="password"
+            onBlur={() => {
+              handelError("password");
+            }}
             onChange={(event) => {
               handelInputChange("password", event.target.value);
             }}
             value={enteredValue.password}
           />
+        </div>
+        <div className="control-error">
+          {InvalidPassword && <p>Password length should be greater then 8 .</p>}
         </div>
       </div>
 
