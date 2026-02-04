@@ -3,9 +3,8 @@ export default function Signup() {
     event.preventDefault();
     const fd = new FormData(event.target);
     const data = Object.fromEntries(fd.entries());
-    const as =  fd.getAll('acquisition')
-    const finaldata = {...data,'acquisition':as}
-    console.log(finaldata);
+    data.acquisition = fd.getAll('acquisition')
+    console.log(data);
     
   }
   return (

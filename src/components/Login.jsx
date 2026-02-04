@@ -1,45 +1,72 @@
 import { useState } from "react";
 
 export default function Login() {
-  const [enteredEmail, setEnteredEmail]=useState('')
-  const [enteredPassword,setEnterPassword]=useState('') 
-  function handleSubmit(event){
+  const [enteredValue, setEnteredValue] = useState({
+    email: "",
+    password: "",
+  });
+  function handleSubmit(event) {
     event.preventDefault();
-    console.log(enteredEmail,enteredPassword);
-    setEnterPassword('')
-    setEnteredEmail('')
+    console.log(enteredValue);
+    setEnteredValue({
+      email: "",
+      password: "",
+    });
   }
-  function handelReset(){
-    setEnterPassword('')
-    setEnteredEmail('')
+  function handelReset() {
+    setEnteredValue({
+      email: "",
+      password: "",
+    });
   }
 
-  function handelEmailChange(event){
-    setEnteredEmail(event.target.value)
-  }
-
-  function handelPasswordChange(event){
-    setEnterPassword(event.target.value)
+  function handelInputChange(identifier, value) {
+    setEnteredValue((prev) => {
+      return {
+        ...prev,
+        [identifier]: value,
+      };
+    });
   }
   return (
-    <form onSubmit={(event)=>handleSubmit(event)} onReset={handelReset}>
+    <form onSubmit={(event) => handleSubmit(event)} onReset={handelReset}>
       <h2>Login</h2>
 
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" onChange={handelEmailChange} value={enteredEmail}/>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            onChange={(event) => {
+              handelInputChange("email", event.target.value);
+            }}
+            value={enteredValue.email}
+          />
         </div>
 
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" name="password" onChange={handelPasswordChange} value={enteredPassword}/>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            onChange={(event) => {
+              handelInputChange("password", event.target.value);
+            }}
+            value={enteredValue.password}
+          />
         </div>
       </div>
 
       <p className="form-actions">
-        <button className="button button-flat" type="reset" >Reset</button>
-        <button className="button" type="submit">Login</button>
+        <button className="button button-flat" type="reset">
+          Reset
+        </button>
+        <button className="button" type="submit">
+          Login
+        </button>
       </p>
     </form>
   );
