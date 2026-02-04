@@ -28,7 +28,8 @@ export default function Login() {
   }
 
   const InvalidEmail = isEdit.email && !enteredValue.email.includes("@");
-  const InvalidPassword = isEdit.password && !(enteredValue.password.length > 8);
+  const InvalidPassword =
+    isEdit.password && !(enteredValue.password.length > 8);
 
   function handelReset() {
     setEnteredValue({
@@ -88,9 +89,9 @@ export default function Login() {
             }}
             value={enteredValue.password}
           />
-        </div>
         <div className="control-error">
           {InvalidPassword && <p>Password length should be greater then 8 .</p>}
+        </div>
         </div>
       </div>
 
