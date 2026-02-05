@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Input from "./Input";
 
 export default function Login() {
   const [enteredValue, setEnteredValue] = useState({
@@ -16,6 +17,13 @@ export default function Login() {
       email: "",
       password: "",
     });
+    setIsEdit((prev)=>(
+      {
+        ...prev,
+        email:false,
+        password:false,
+      }
+    ))
   }
 
   function handelError(identifire) {
@@ -57,42 +65,37 @@ export default function Login() {
       <h2>Login</h2>
 
       <div className="control-row">
-        <div className="control no-margin">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            name="email"
-            onBlur={() => {
-              handelError("email");
-            }}
-            onChange={(event) => {
-              handelInputChange("email", event.target.value);
-            }}
-            value={enteredValue.email}
-          />
-          <div className="control-error">
-            {InvalidEmail && <p>Please Enter a Valid Email.</p>}
-          </div>
-        </div>
-        <div className="control no-margin">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            name="password"
-            onBlur={() => {
-              handelError("password");
-            }}
-            onChange={(event) => {
-              handelInputChange("password", event.target.value);
-            }}
-            value={enteredValue.password}
-          />
-        <div className="control-error">
-          {InvalidPassword && <p>Password length should be greater then 8 .</p>}
-        </div>
-        </div>
+        <Input
+          lable={"Email"}
+          id={"email"}
+          name={"email"}
+          type={'email'}
+          error={InvalidEmail && <p>Please Enter a Valid Email.</p>}
+          onBlur={() => {
+            handelError("email");
+          }}
+          onChange={(event) => {
+            handelInputChange("email", event.target.value);
+          }}
+          value={enteredValue.email}
+        />
+        <Input
+          lable={"Password"}
+          id={"password"}
+          name={"password"}
+          type={'password'}
+          onBlur={() => {
+            handelError("password");
+          }}
+          onChange={(event) => {
+            handelInputChange("password", event.target.value);
+          }}
+          value={enteredValue.password}
+          error={
+            InvalidPassword && <p>Password length should be greater then 8 .</p>
+          }
+        />
+        
       </div>
 
       <p className="form-actions">
