@@ -1,6 +1,11 @@
 import { useState } from "react";
 import Input from "./Input";
-
+import {
+  isEmail,
+  hasMinLength,
+  isEqualsToOtherValue,
+  isNotEmpty,
+} from "../util/validation";
 export default function Login() {
   const [enteredValue, setEnteredValue] = useState({
     email: "",
@@ -17,13 +22,11 @@ export default function Login() {
       email: "",
       password: "",
     });
-    setIsEdit((prev)=>(
-      {
-        ...prev,
-        email:false,
-        password:false,
-      }
-    ))
+    setIsEdit((prev) => ({
+      ...prev,
+      email: false,
+      password: false,
+    }));
   }
 
   function handelError(identifire) {
@@ -35,10 +38,8 @@ export default function Login() {
     });
   }
 
-  const InvalidEmail = isEdit.email && !enteredValue.email.includes("@");
-  const InvalidPassword =
-    isEdit.password && !(enteredValue.password.length > 8);
-
+  const InvalidEmail = isEdit.email && !isEmail(enteredValue.email);
+  const InvalidPassword = isEdit.password && !hasMinLength(enteredValue.password,8);
   function handelReset() {
     setEnteredValue({
       email: "",
@@ -69,7 +70,7 @@ export default function Login() {
           lable={"Email"}
           id={"email"}
           name={"email"}
-          type={'email'}
+          type={"email"}
           error={InvalidEmail && <p>Please Enter a Valid Email.</p>}
           onBlur={() => {
             handelError("email");
@@ -83,7 +84,7 @@ export default function Login() {
           lable={"Password"}
           id={"password"}
           name={"password"}
-          type={'password'}
+          type={"password"}
           onBlur={() => {
             handelError("password");
           }}
@@ -95,7 +96,6 @@ export default function Login() {
             InvalidPassword && <p>Password length should be greater then 8 .</p>
           }
         />
-        
       </div>
 
       <p className="form-actions">
